@@ -1,4 +1,8 @@
 /*
+  IBVU v6.21 — what changed in this file (at the end): the Herbarium banner is framed from the middle, to
+  match its new picture.
+*/
+/*
   IBVU v6.20 — what changed in this file (at the end): the photo banner at the top of the Herbarium pages.
 */
 /*
@@ -1842,4 +1846,8 @@ button.rv-quote:hover { color: var(--bark); text-decoration: underline; }
 
 /* ════ v6.20 HERBARIUM BANNER (same slim size as the page banner above) ════ */
 .herb-banner img { object-position: center 40%; }
+@media (max-width: 720px) { .herb-banner img { object-position: 70% center; } }
+
+/* ════ v6.21 Herbarium banner: new picture is centred like the dots banner ════ */
+.herb-banner img { object-position: center 50%; }
 @media (max-width: 720px) { .herb-banner img { object-position: 70% center; } }
