@@ -1,3 +1,6 @@
+// IBVU v6.18 — what changed in this file: Home has new wording for the Herbarium tile under the
+// three cards (title, sentence, button), editable in admin → Pages → Home.
+//
 // IBVU v6.08 — what changed in this file: Tatenda's cookie bar wording (Accept All /
 // Reject All, "Cookie Policy" link, editable).
 //
@@ -48,6 +51,9 @@ export const DEFAULT_PAGES = {
       { title: "Educate", tagline: "Making herbal science accessible.", text: "Knowledge should be accessible to everyone. Through our Herbarium and educational resources, we connect traditional herbal knowledge with modern scientific research, helping people explore the evidence behind the plants and remedies around us.", linkLabel: "Explore Education", image: "" },
       { title: "Innovate", tagline: "Turning botanical knowledge into discovery.", text: "We believe the future of herbal medicine lies in scientific exploration. By connecting researchers, institutions and industry, we aim to identify promising botanical compounds, encourage collaborative research and support new discoveries.", linkLabel: "Explore Innovation", image: "" },
     ],
+    herbTitle: "Herbarium Scientifica",
+    herbText: "Plant knowledge shared by people around the world, checked against published science, and kept in one place for anyone to explore.",
+    herbLinkLabel: "Enter the Herbarium",
   },
 
   about: {
@@ -232,6 +238,11 @@ export const PAGE_FORMS = {
           { key: "linkLabel", label: "Link wording", type: "text" },
           { key: "image", label: "Image (leave as it is to keep the current photo)", type: "image" },
         ] },
+      ] },
+      { title: "Herbarium tile (under the three cards)", fields: [
+        { key: "herbTitle", label: "Title", type: "text" },
+        { key: "herbText", label: "Sentence", type: "long" },
+        { key: "herbLinkLabel", label: "Button wording (the button always opens the Herbarium)", type: "text" },
       ] },
     ],
   },

@@ -1,3 +1,6 @@
+// IBVU v6.18 — what changed in this file: the home page shows the new Herbarium tile under the
+// three pillar cards (HerbariumTile.jsx).
+//
 // IBVU v6.17 — what changed in this file: new short address for the Herbarium. ibvu.org/hs forwards to
 // ibvu.org/educate/hs, and ibvu.org/hs/herb-name forwards to ibvu.org/educate/hs/herb-name
 // (for example ibvu.org/hs/turmeric). The live site does this on the server (vercel.json);
@@ -46,6 +49,7 @@ import Herbarium from './components/Herbarium.jsx';
 import SiteHeader from './components/SiteHeader.jsx';
 import SiteFooter from './components/SiteFooter.jsx';
 import PillarsSection from './components/PillarsSection.jsx';
+import HerbariumTile from './components/HerbariumTile.jsx';
 import InfoPanel from './components/InfoPanel.jsx';
 import Shop, { ShopSection } from './components/Shop.jsx';
 import Regulate from './components/Regulate.jsx';
@@ -121,6 +125,7 @@ function HomePage() {
       <SiteHeader overHero intro={!skipped} />
       <Landing skipped={skipped} onSkip={skip} onScrollDown={() => scrollToId("pillars")} />
       <PillarsSection onEducation={goHerbarium} />
+      <HerbariumTile />
       <SiteFooter />
     </div>
   );

@@ -156,6 +156,24 @@ test("short addresses forward to the shop pages", async ({ page }) => {
   await expect(page).toHaveURL(/\/educate\/hs$/);
 });
 
+// v6.18: the Herbarium tile under the pillar cards.
+test("home page: Herbarium tile under the pillars opens the Herbarium and its herbs", async ({ page }) => {
+  await page.goto("/");
+  const tile = page.locator("#herbarium-tile");
+  await expect(tile).toBeVisible();
+  await expect(tile.getByRole("heading", { name: "Herbarium Scientifica" })).toBeVisible();
+  const below = await page.evaluate(() => {
+    const p = document.getElementById("pillars"), t = document.getElementById("herbarium-tile");
+    return p.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING;
+  });
+  expect(below).toBeTruthy();
+  await tile.getByRole("link", { name: /Enter the Herbarium/ }).click();
+  await expect(page).toHaveURL(/\/educate\/hs$/);
+  await page.goto("/");
+  await page.locator("#herbarium-tile").getByRole("link", { name: "Open Turmeric in the Herbarium" }).click();
+  await expect(page).toHaveURL(/\/educate\/hs\/turmeric$/);
+});
+
 // v6.17: the short Herbarium address.
 test("ibvu.org/hs forwards to the Herbarium", async ({ page }) => {
   await page.goto("/hs");
