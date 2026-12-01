@@ -1,4 +1,9 @@
 /*
+  IBVU v6.19 — what changed in this file (at the end): the page banner (Regulate, Innovate, Shop) is about
+  half the height: about 250 px on a laptop and 140 px on a phone, framed so the tree and the IBVU wordmark
+  always show.
+*/
+/*
   IBVU v6.18 — what changed in this file (at the end): the Herbarium tile on the home page, under the
   three pillar cards (title, sentence, Enter the Herbarium button, three drawn specimen sheets).
 */
@@ -1827,3 +1832,7 @@ button.rv-quote:hover { color: var(--bark); text-decoration: underline; }
   .herb-specimen-meta { font-size: 8px; letter-spacing: 0.04em; }
 }
 @media (prefers-reduced-motion: reduce) { .herb-specimen, .herb-tile-btn { transition: none; } }
+
+/* ════ v6.19 SMALLER PAGE BANNER (Regulate, Innovate, Shop) ════ */
+.shop-banner img { aspect-ratio: auto; height: clamp(150px, 17.5vw, 360px); max-height: none; object-fit: cover; object-position: 60% 50%; }
+@media (max-width: 720px) { .shop-banner img { height: 140px; object-position: 70% center; } }
