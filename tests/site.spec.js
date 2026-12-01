@@ -156,6 +156,19 @@ test("short addresses forward to the shop pages", async ({ page }) => {
   await expect(page).toHaveURL(/\/educate\/hs$/);
 });
 
+// v6.20: the Herbarium photo banner.
+test("Herbarium pages have the slim photo banner", async ({ page }, testInfo) => {
+  for (const path of ["/educate/hs", "/educate/hs/submit"]) {
+    await page.goto(path);
+    const img = page.locator(".herb-banner img");
+    await expect(img).toBeVisible();
+    const src = await img.evaluate(el => el.currentSrc);
+    expect(src).toMatch(testInfo.project.name === "phone" ? /herbarium-banner-(?!wide)/ : /herbarium-banner-wide/);
+    const h = await img.evaluate(el => el.getBoundingClientRect().height);
+    expect(h).toBeLessThanOrEqual(testInfo.project.name === "phone" ? 150 : 260);
+  }
+});
+
 // v6.19: the smaller page banner.
 test("page banner is slim on Regulate and Innovate", async ({ page }, testInfo) => {
   for (const path of ["/regulate", "/innovate"]) {

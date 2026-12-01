@@ -1,3 +1,7 @@
+// IBVU v6.20 — what changed in this file: a photo banner across the top of every Herbarium page
+// (people sharing plant knowledge, with the IBVU wordmark), in the same slim style as the Regulate and
+// Innovate banner. Laptops get a wide version that shows the whole group; phones a tighter crop.
+//
 // IBVU v6.15 — what changed in this file: merged herbs (Admin → Duplicates) are left out of
 // the Herbarium, and the old address of a merged herb forwards to the herb it was merged
 // into. The submission form gets the herb list, to ask "Is it one of these?".
@@ -30,6 +34,8 @@ import SiteHeader from './SiteHeader.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import { usePageTitle } from '../lib/site.js';
 import { usePage } from '../lib/content.js';
+import herbBannerImg from '../assets/herbarium-banner.jpg';
+import herbBannerWideImg from '../assets/herbarium-banner-wide.jpg';
 import { mergeHerbs, herbForwards } from '../lib/herbs.js';
 
 const HERBS_PER_PAGE = 24;
@@ -114,6 +120,12 @@ export default function Herbarium() {
   return (
     <div className="herb-shell">
       <SiteHeader />
+      <div className="shop-banner herb-banner">
+        <picture>
+          <source media="(min-width: 721px)" srcSet={herbBannerWideImg} />
+          <img src={herbBannerImg} alt="People from different cultures and a scientist sharing knowledge about a plant. IBVU: Regulate, Educate, Innovate." width="1400" height="467" />
+        </picture>
+      </div>
 
       <div className="herb-app">
         <div className="herb-header">
