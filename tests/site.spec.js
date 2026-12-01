@@ -156,6 +156,14 @@ test("short addresses forward to the shop pages", async ({ page }) => {
   await expect(page).toHaveURL(/\/educate\/hs$/);
 });
 
+// v6.17: the short Herbarium address.
+test("ibvu.org/hs forwards to the Herbarium", async ({ page }) => {
+  await page.goto("/hs");
+  await expect(page).toHaveURL(/\/educate\/hs$/);
+  await page.goto("/hs/turmeric");
+  await expect(page).toHaveURL(/\/educate\/hs\/turmeric$/);
+});
+
 test("menu: seven items, Home and Shop work", async ({ page }, testInfo) => {
   await page.goto("/regulate");
   if (isPhone(testInfo)) {

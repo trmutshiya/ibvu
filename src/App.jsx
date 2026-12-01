@@ -1,3 +1,8 @@
+// IBVU v6.17 — what changed in this file: new short address for the Herbarium. ibvu.org/hs forwards to
+// ibvu.org/educate/hs, and ibvu.org/hs/herb-name forwards to ibvu.org/educate/hs/herb-name
+// (for example ibvu.org/hs/turmeric). The live site does this on the server (vercel.json);
+// these two lines do the same in the preview build.
+//
 // IBVU v6.07 — what changed in this file: Google Analytics page views (with consent) and the cookie bar.
 //
 // IBVU v6.03 — what changed in this file: new pages ibvu.org/newsletter (past issues) and
@@ -35,7 +40,7 @@
 // pages and the short addresses (ibvu.org/mail and so on).
 // Not built: Blog, Research Library.
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
-import { BrowserRouter, HashRouter, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Routes, Route, Navigate, useNavigate, useLocation, useParams } from 'react-router-dom';
 import Landing from './components/Landing.jsx';
 import Herbarium from './components/Herbarium.jsx';
 import SiteHeader from './components/SiteHeader.jsx';
@@ -70,6 +75,12 @@ function rememberIntroPlayed() {
 }
 function prefersReducedMotion() {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+// v6.17: ibvu.org/hs/herb-name forwards to ibvu.org/educate/hs/herb-name.
+function HsForward() {
+  const { slug } = useParams();
+  return <Navigate to={"/educate/hs/" + encodeURIComponent(slug)} replace />;
 }
 
 function HomePage() {
@@ -176,6 +187,8 @@ function Site() {
         <Route path="/about" element={<Navigate to="/" replace state={{ about: true, scrollTo: "home-hero" }} />} />
         <Route path="/educate" element={<Navigate to="/educate/hs" replace />} />
         <Route path="/educate/hs/:slug?" element={<Herbarium />} />
+        <Route path="/hs" element={<Navigate to="/educate/hs" replace />} />
+        <Route path="/hs/:slug" element={<HsForward />} />
         <Route path="/educate/blog" element={<Blog />} />
         <Route path="/educate/blog/:slug" element={<BlogArticle />} />
         <Route path="/regulate" element={<Regulate />} />
