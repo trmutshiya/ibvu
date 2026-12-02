@@ -1,4 +1,9 @@
 /*
+  IBVU v6.22 — what changed in this file: the Herbarium tile section is replaced by "HOME TILES": the
+  Herbarium tile and the new Global Community tile side by side on the pillar grid, same height.
+  Also new: the "I am a…" panel on Contact and the round founder photos in the About pop-up (at the end).
+*/
+/*
   IBVU v6.21 — what changed in this file (at the end): the Herbarium banner is framed from the middle, to
   match its new picture.
 */
@@ -1794,51 +1799,60 @@ button.rv-quote:hover { color: var(--bark); text-decoration: underline; }
 .match-step > p.match-label { font-style: normal; margin: 18px 0 8px; font-size: 11px; }
 .match-step > p.match-none { margin: 10px 0; }
 
-/* ════ v6.18 HERBARIUM TILE (home page, under the pillars) ════ */
-.herb-tile-section { background: var(--cream); padding: 0 24px 104px; }
-.herb-tile {
-  max-width: 1140px; margin: 0 auto; background: #efe6d2; border: 1px solid #d9ccb0; border-radius: 2px;
-  display: flex; flex-wrap: wrap; align-items: center; gap: 40px; padding: 56px; overflow: hidden;
-}
-.herb-tile-text { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
-.herb-tile-title { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 1.75rem; line-height: 1.1; color: var(--bark); }
-.herb-tile-lead { font-size: 1.3rem; line-height: 1.55; color: #5e5546; max-width: 440px; }
-.herb-tile-btn {
-  align-self: flex-start; display: inline-flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 34px;
+/* ════ v6.22 HOME TILES (under the pillars): Herbarium (1 column) + Global Community (2 columns) ════
+   Same grid and gap as .pillars-grid, so the tiles line up with the cards above. Both tiles are
+   in one row, so they are always the same height (at least 440px, shorter than the cards). */
+.home-tiles-section { background: var(--cream); padding: 0 24px 104px; }
+.home-tiles { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
+.herb-tile, .comm-tile { min-height: 440px; border-radius: 2px; box-sizing: border-box; overflow: hidden; }
+.herb-tile { grid-column: span 1; background: #efe6d2; border: 1px solid #d9ccb0; padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+.comm-tile { grid-column: span 2; background: #2d1807; display: grid; grid-template-columns: 331px minmax(0, 1fr); }
+.comm-tile-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.comm-tile-body { padding: 32px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.home-tile-eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--bark-light); }
+.comm-tile .home-tile-eyebrow { color: var(--gold); }
+.home-tile-title { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 1.75rem; line-height: 1.1; color: var(--bark); }
+.comm-tile .home-tile-title { color: var(--cream); }
+.home-tile-text { font-size: 1.06rem; line-height: 1.55; color: #5e5546; }
+.comm-tile .home-tile-text { color: #e0d6c2; flex: 1; }
+.home-tile-btn {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 14px; min-height: 52px; padding: 0 24px;
   background: var(--bark); color: var(--cream); text-decoration: none; border-radius: 2px;
-  font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase;
+  font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
   transition: background 0.2s ease, gap 0.2s ease;
 }
-.herb-tile-btn span { color: var(--gold-light); }
-.herb-tile-btn:hover { background: var(--sage); gap: 18px; }
-.herb-tile-btn:focus-visible, .herb-specimen:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-.herb-tile-specimens { flex: 1 1 520px; min-width: 0; display: flex; justify-content: center; align-items: flex-end; padding: 10px 0; }
+.home-tile-btn span { color: var(--gold-light); }
+.home-tile-btn:hover { background: var(--sage); gap: 18px; }
+.comm-tile .home-tile-btn { background: var(--gold); color: #2d1807; }
+.comm-tile .home-tile-btn span { color: #2d1807; }
+.comm-tile .home-tile-btn:hover { background: var(--gold-light); }
+.home-tile-btn:focus-visible, .herb-specimen:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+/* the three specimen sheets, small */
+.herb-tile-specimens { flex: 1; min-height: 130px; display: flex; justify-content: center; align-items: center; padding: 6px 0; }
 .herb-specimen {
-  width: 200px; flex: 0 1 200px; background: #fffdf7; padding: 16px 16px 14px; text-decoration: none;
-  box-shadow: 0 10px 28px rgba(61,44,30,0.14); position: relative; color: var(--sage);
-  display: flex; flex-direction: column; transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative; width: 84px; flex: 0 0 84px; background: #fffdf7; padding: 7px 7px 6px;
+  box-shadow: 0 6px 16px rgba(61,44,30,0.14); color: var(--sage); text-decoration: none;
+  display: flex; flex-direction: column; transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 .herb-specimen.tilt-left { transform: rotate(-5deg); margin-right: -14px; z-index: 1; }
-.herb-specimen.tilt-front { width: 214px; flex-basis: 214px; margin-bottom: 30px; z-index: 3; box-shadow: 0 16px 36px rgba(61,44,30,0.18); }
+.herb-specimen.tilt-front { width: 92px; flex-basis: 92px; margin-bottom: 14px; z-index: 3; box-shadow: 0 10px 22px rgba(61,44,30,0.18); }
 .herb-specimen.tilt-right { transform: rotate(4deg); margin-left: -14px; z-index: 2; }
-.herb-specimen:hover { transform: translateY(-6px) rotate(0deg); box-shadow: 0 20px 40px rgba(61,44,30,0.2); z-index: 4; }
-.herb-specimen-drawing svg { display: block; width: 100%; height: auto; }
-.herb-specimen-label { margin-top: 10px; border: 1px solid #d9ccb0; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
-.herb-specimen-latin { font-size: 1rem; font-style: italic; color: var(--bark); }
-.herb-specimen-meta { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bark-light); }
-@media (max-width: 720px) {
-  .herb-tile-section { padding: 0 16px 72px; }
-  .herb-tile { padding: 36px 22px; gap: 32px; }
-  .herb-tile-specimens { flex-basis: 100%; }
-  .herb-specimen, .herb-specimen.tilt-front { flex: 1 1 0; width: auto; padding: 8px 8px 8px; }
-  .herb-specimen.tilt-left { margin-right: -10px; }
-  .herb-specimen.tilt-right { margin-left: -10px; }
-  .herb-specimen.tilt-front { margin-bottom: 16px; }
-  .herb-specimen-label { padding: 6px; }
-  .herb-specimen-latin { font-size: 0.8rem; }
-  .herb-specimen-meta { font-size: 8px; letter-spacing: 0.04em; }
+.herb-specimen:hover { transform: translateY(-4px) rotate(0deg); box-shadow: 0 14px 28px rgba(61,44,30,0.2); z-index: 4; }
+.herb-specimen-drawing svg { display: block; width: 100%; height: auto; stroke-width: 2.4; }
+.herb-specimen-latin { margin-top: 4px; font-size: 12px; font-style: italic; line-height: 1.2; text-align: center; color: var(--bark); }
+
+@media (max-width: 900px) {
+  .home-tiles { grid-template-columns: 1fr; max-width: 520px; }
+  .herb-tile, .comm-tile { grid-column: span 1; min-height: 0; }
+  .comm-tile { grid-template-columns: 1fr; }
+  .comm-tile-img { height: auto; aspect-ratio: 3 / 4; }
 }
-@media (prefers-reduced-motion: reduce) { .herb-specimen, .herb-tile-btn { transition: none; } }
+@media (max-width: 720px) {
+  .home-tiles-section { padding: 0 16px 72px; }
+  .herb-tile, .comm-tile-body { padding: 26px 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .herb-specimen, .home-tile-btn { transition: none; } }
 
 /* ════ v6.19 SMALLER PAGE BANNER (Regulate, Innovate, Shop) ════ */
 .shop-banner img { aspect-ratio: auto; height: clamp(150px, 17.5vw, 360px); max-height: none; object-fit: cover; object-position: 60% 50%; }
@@ -1851,3 +1865,13 @@ button.rv-quote:hover { color: var(--bark); text-decoration: underline; }
 /* ════ v6.21 Herbarium banner: new picture is centred like the dots banner ════ */
 .herb-banner img { object-position: center 50%; }
 @media (max-width: 720px) { .herb-banner img { object-position: 70% center; } }
+
+/* ════ v6.22 Contact: "I am a…" panel (only for "Join the community") ════ */
+.contact-role { background: #efe6d2; border: 1px solid #d9ccb0; border-radius: 2px; padding: 20px 22px; }
+
+/* ════ v6.22 About pop-up: round founder photos next to the names ════ */
+.panel-founders { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 36px; margin: 0 -40px; }
+.panel-founder { display: inline-flex; align-items: center; gap: 16px; text-decoration: none; }
+.panel-founder .panel-contact-link { margin-top: 0; }
+.panel-founder-photo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(201,168,76,0.6); padding: 3px; flex: 0 0 auto; }
+@media (max-width: 700px) { .panel-founders { flex-direction: column; align-items: center; margin: 0; } }

@@ -1,3 +1,11 @@
+// IBVU v6.22 — what changed in this file: the home page now has two tiles side by side under the
+// pillar cards, on the same grid as the cards. Left (one card wide): the Herbarium tile, shorter,
+// with a small "Explore" label and the three specimen sheets smaller (Latin name only, no paper
+// counts). Right (two cards wide): the new Global Community tile, with the circle-of-people photo
+// shown whole and a "Be part of the community" button that opens Contact with "Join the community"
+// chosen (ibvu.org/contact?type=community). Both tiles are the same height. Wording for both is
+// in admin → Pages → Home.
+//
 // IBVU v6.18 — new file. The Herbarium tile on the home page, under the three pillar cards
 // ("the specimen cabinet"): the title Herbarium Scientifica, one sentence, an "Enter the
 // Herbarium" button (to ibvu.org/educate/hs) and three drawn specimen sheets (Olive leaf,
@@ -6,6 +14,7 @@
 // for each herb on 30 Nov 2026.
 import { Link } from 'react-router-dom';
 import { usePage } from '../lib/content.js';
+import communityImg from '../assets/global-community.jpg';
 
 const SPECIMENS = [
   { slug: "olive-leaf", name: "Olive leaf", latin: "Olea europaea", papers: "28,459", tilt: "left",
@@ -56,25 +65,33 @@ function Drawing({ kind, label }) {
 export default function HerbariumTile() {
   const c = usePage("home");
   return (
-    <section className="herb-tile-section" id="herbarium-tile" aria-labelledby="herb-tile-title">
-      <div className="herb-tile">
-        <div className="herb-tile-text">
-          <h2 className="herb-tile-title" id="herb-tile-title">{c.herbTitle}</h2>
-          <p className="herb-tile-lead">{c.herbText}</p>
-          <Link className="herb-tile-btn" to="/educate/hs">{c.herbLinkLabel} <span aria-hidden="true">→</span></Link>
-        </div>
-        <div className="herb-tile-specimens">
-          {SPECIMENS.map(s => (
-            <Link key={s.slug} to={"/educate/hs/" + s.slug} className={"herb-specimen tilt-" + s.tilt} aria-label={"Open " + s.name + " in the Herbarium"}>
-              <span className="herb-specimen-drawing"><Drawing kind={s.drawing} label={s.label} /></span>
-              <span className="herb-specimen-label">
+    <section className="home-tiles-section" aria-label="The Herbarium and the IBVU community">
+      <div className="home-tiles">
+        <article className="herb-tile" id="herbarium-tile" aria-labelledby="herb-tile-title">
+          {c.herbEyebrow && <p className="home-tile-eyebrow">{c.herbEyebrow}</p>}
+          <h2 className="home-tile-title" id="herb-tile-title">{c.herbTitle}</h2>
+          <p className="home-tile-text">{c.herbText}</p>
+          <div className="herb-tile-specimens">
+            {SPECIMENS.map(s => (
+              <Link key={s.slug} to={"/educate/hs/" + s.slug} className={"herb-specimen tilt-" + s.tilt} aria-label={"Open " + s.name + " in the Herbarium"}>
+                <span className="herb-specimen-drawing"><Drawing kind={s.drawing} label={s.label} /></span>
                 <span className="herb-specimen-latin">{s.latin}</span>
-                <span className="herb-specimen-meta">{s.name}</span>
-                <span className="herb-specimen-meta">{s.papers} papers</span>
-              </span>
-            </Link>
-          ))}
-        </div>
+              </Link>
+            ))}
+          </div>
+          <Link className="home-tile-btn" to="/educate/hs">{c.herbLinkLabel} <span aria-hidden="true">→</span></Link>
+        </article>
+
+        <article className="comm-tile" id="community-tile" aria-labelledby="comm-tile-title">
+          <img className="comm-tile-img" src={communityImg} width="662" height="881" loading="lazy"
+            alt="People from many cultures sitting in a circle, sharing plant knowledge: a scientist with a test tube, an elder, a man holding a plant, a woman with a Bible, an artist sketching a leaf, a musician with an mbira and a man with a laptop" />
+          <div className="comm-tile-body">
+            {c.commEyebrow && <p className="home-tile-eyebrow">{c.commEyebrow}</p>}
+            <h2 className="home-tile-title" id="comm-tile-title">{c.commTitle}</h2>
+            <p className="home-tile-text">{c.commText}</p>
+            <Link className="home-tile-btn" to="/contact?type=community">{c.commLinkLabel} <span aria-hidden="true">→</span></Link>
+          </div>
+        </article>
       </div>
     </section>
   );

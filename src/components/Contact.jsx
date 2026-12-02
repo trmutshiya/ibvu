@@ -1,3 +1,9 @@
+// IBVU v6.22 — what changed in this file: for the new enquiry type "Join the community" (opened by
+// the Global Community tile on the home page), the form asks "I am a…" (researcher, herbalist,
+// community leader, farmer, artist or musician, knowledge seeker, something else) and the message
+// box reads "Tell us a little about yourself". The answer is put at the top of the message, so it
+// reaches hello@ibvu.org and admin → Messages with no change to the database.
+//
 // IBVU v6.07 — what changed in this file: a sent message is counted in Google Analytics (only with consent; only the
 // enquiry type, never the name, email address or message).
 //
@@ -31,6 +37,17 @@ import { useTurnstile } from '../lib/turnstile.js';
 import { LIST_FOR_ENQUIRY, listName } from '../lib/lists.js';
 import { Link } from 'react-router-dom';
 
+// "I am a…" choices for "Join the community".
+export const COMMUNITY_ROLES = [
+  "Researcher or scientist",
+  "Herbalist or practitioner",
+  "Community leader or knowledge keeper",
+  "Farmer or grower",
+  "Artist, musician or creative",
+  "Student or knowledge seeker",
+  "Something else",
+];
+
 export default function Contact() {
   const c = usePage("contact");
   usePageTitle(c.heading || "Contact", c.lead);
@@ -40,6 +57,7 @@ export default function Contact() {
     name: "", email: "", organisation: "",
     type: ENQUIRY_TYPES.some(t => t.id === asked) ? asked : "",
     message: "",
+    role: "",
     wantsUpdates: false,
   });
   const [sent, setSent] = useState({});
@@ -58,6 +76,7 @@ export default function Contact() {
     if (!form.name.trim()) problems.name = "Please tell us your name.";
     if (!isEmail(form.email)) problems.email = "Please enter an email address we can reply to.";
     if (!form.type) problems.type = "Please choose the type of enquiry.";
+    if (form.type === "community" && !form.role) problems.role = "Please choose what best describes you.";
     if (!form.message.trim()) problems.message = "Please write your message.";
     setErrors(problems);
     if (Object.keys(problems).length) {
@@ -71,7 +90,9 @@ export default function Contact() {
       try { token = await spamCheck.getToken(); }
       catch (err) { setFailure(err.message); setStatus("failed"); return; }
     }
-    const result = await sendEnquiry({ ...form, wantsUpdates: !!(form.wantsUpdates && updatesList) }, token).catch(() => ({ ok: false }));
+    const { role, ...rest } = form;
+    const message = form.type === "community" && role ? "I am a: " + role + "\n\n" + form.message.trim() : form.message;
+    const result = await sendEnquiry({ ...rest, message, wantsUpdates: !!(form.wantsUpdates && updatesList) }, token).catch(() => ({ ok: false }));
     setWasPreview(!!result.preview);
     setSent(result);
     if (!result.ok) setFailure(result.error || "");
@@ -124,9 +145,20 @@ export default function Contact() {
                 {errors.type && <p className="site-field-error">{errors.type}</p>}
               </div>
             </div>
+            {form.type === "community" && (
+              <div className="site-field contact-role">
+                <label htmlFor="contact-role">I am a…</label>
+                <select id="contact-role" value={form.role} onChange={set("role")} aria-invalid={!!errors.role}>
+                  <option value="">Please choose…</option>
+                  {COMMUNITY_ROLES.map(r => <option value={r} key={r}>{r}</option>)}
+                </select>
+                {errors.role && <p className="site-field-error">{errors.role}</p>}
+              </div>
+            )}
             <div className="site-field">
-              <label htmlFor="contact-message">Message</label>
-              <textarea id="contact-message" rows="7" value={form.message} onChange={set("message")} aria-invalid={!!errors.message} />
+              <label htmlFor="contact-message">{form.type === "community" ? "Tell us a little about yourself" : "Message"}</label>
+              <textarea id="contact-message" rows="7" value={form.message} onChange={set("message")} aria-invalid={!!errors.message}
+                placeholder={form.type === "community" ? "What brings you to IBVU, and what would you like to share or learn?" : undefined} />
               {errors.message && <p className="site-field-error">{errors.message}</p>}
             </div>
 

@@ -1,3 +1,6 @@
+// IBVU v6.22 — what changed in this file: new enquiry type "Join the community" (id "community"),
+// used by the Global Community tile's button (ibvu.org/contact?type=community).
+//
 // IBVU v6.02 — what changed in this file since v6.0:
 // - Mailing lists: a newsletter sign-up carries the lists the person chose,
 //   and the contact form can carry "send me occasional updates" (added to the
@@ -30,6 +33,7 @@ export const CONTACT_EMAIL = "hello@ibvu.org";
 
 export const ENQUIRY_TYPES = [
   { id: "general",      label: "General enquiry" },
+  { id: "community",    label: "Join the community" },
   { id: "advisory",     label: "Advisory services (Regulate)" },
   { id: "research",     label: "Research collaboration" },
   { id: "partnerships", label: "Partnerships and working with us" },

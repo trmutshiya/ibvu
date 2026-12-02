@@ -1,3 +1,7 @@
+// IBVU v6.22 — what changed in this file: Home has wording for the new Global Community tile
+// beside the Herbarium tile (small label, title, text, button) and a small label for the
+// Herbarium tile, all editable in admin → Pages → Home.
+//
 // IBVU v6.18 — what changed in this file: Home has new wording for the Herbarium tile under the
 // three cards (title, sentence, button), editable in admin → Pages → Home.
 //
@@ -54,6 +58,11 @@ export const DEFAULT_PAGES = {
     herbTitle: "Herbarium Scientifica",
     herbText: "Plant knowledge shared by people around the world, checked against published science, and kept in one place for anyone to explore.",
     herbLinkLabel: "Enter the Herbarium",
+    herbEyebrow: "Explore",
+    commEyebrow: "Join us",
+    commTitle: "Global Community",
+    commText: "Herbal science sits at the intersection of health, science, philosophy and art. IBVU is a space of global community collaboration. We want to connect with researchers, community leaders, herbalists, knowledge seekers, artists, musicians, painters, farmers and anyone with a passion for exploring the world of plants and traditional knowledge.",
+    commLinkLabel: "Be part of the community",
   },
 
   about: {
@@ -243,6 +252,13 @@ export const PAGE_FORMS = {
         { key: "herbTitle", label: "Title", type: "text" },
         { key: "herbText", label: "Sentence", type: "long" },
         { key: "herbLinkLabel", label: "Button wording (the button always opens the Herbarium)", type: "text" },
+        { key: "herbEyebrow", label: "Small line above the title", type: "text" },
+      ] },
+      { title: "Global Community tile (beside the Herbarium tile)", fields: [
+        { key: "commEyebrow", label: "Small line above the title", type: "text" },
+        { key: "commTitle", label: "Title", type: "text" },
+        { key: "commText", label: "Text", type: "long" },
+        { key: "commLinkLabel", label: "Button wording (the button always opens Contact with \"Join the community\" chosen)", type: "text" },
       ] },
     ],
   },

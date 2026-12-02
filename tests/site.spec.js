@@ -181,7 +181,7 @@ test("page banner is slim on Regulate and Innovate", async ({ page }, testInfo) 
   }
 });
 
-// v6.18: the Herbarium tile under the pillar cards.
+// v6.18: the Herbarium tile under the pillar cards. v6.22: now beside the Global Community tile.
 test("home page: Herbarium tile under the pillars opens the Herbarium and its herbs", async ({ page }) => {
   await page.goto("/");
   const tile = page.locator("#herbarium-tile");
@@ -197,6 +197,38 @@ test("home page: Herbarium tile under the pillars opens the Herbarium and its he
   await page.goto("/");
   await page.locator("#herbarium-tile").getByRole("link", { name: "Open Turmeric in the Herbarium" }).click();
   await expect(page).toHaveURL(/\/educate\/hs\/turmeric$/);
+});
+
+// v6.22: the Global Community tile beside the Herbarium tile.
+test("home page: Global Community tile sits beside the Herbarium tile, same height, and opens Contact", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const comm = page.locator("#community-tile");
+  await expect(comm.getByRole("heading", { name: "Global Community" })).toBeVisible();
+  await expect(comm.getByText(/knowledge seekers/)).toBeVisible();
+  // the whole photo has loaded
+  await expect.poll(() => comm.locator("img").evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  const herb = await page.locator("#herbarium-tile").boundingBox();
+  const box = await comm.boundingBox();
+  expect(Math.abs(herb.y - box.y)).toBeLessThan(2);
+  expect(Math.abs(herb.height - box.height)).toBeLessThan(2);
+  expect(box.x).toBeGreaterThan(herb.x + herb.width);
+  // shorter than the pillar cards above
+  const card = await page.locator(".pillars-grid > *").first().boundingBox();
+  expect(box.height).toBeLessThan(card.height);
+  await comm.getByRole("link", { name: /Be part of the community/ }).click();
+  await expect(page).toHaveURL(/\/contact\?type=community$/);
+  await expect(page.locator("#contact-type")).toHaveValue("community");
+  await expect(page.getByLabel("I am a…")).toBeVisible();
+});
+
+test("phone: the two home tiles stack, Herbarium first", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const herb = await page.locator("#herbarium-tile").boundingBox();
+  const comm = await page.locator("#community-tile").boundingBox();
+  expect(comm.y).toBeGreaterThan(herb.y + herb.height - 1);
+  expect(comm.width).toBeLessThanOrEqual(390);
 });
 
 // v6.17: the short Herbarium address.
@@ -292,6 +324,41 @@ test("About names the founder as Dr Tatenda Mutshiya", async ({ page }) => {
   const about = page.getByRole("dialog", { name: "About IBVU" });
   await expect(about.getByText("Founded by neuroscientist Dr Tatenda Mutshiya and analytical chemist Dara Pierre")).toBeVisible();
   await expect(about.getByRole("link", { name: /Dr Tatenda Mutshiya/ })).toBeVisible();
+});
+
+// v6.22: "Join the community" on Contact.
+test("Contact: Join the community asks 'I am a…' and sends it with the message", async ({ page }) => {
+  await page.goto("/contact");
+  await expect(page.getByLabel("I am a…")).toHaveCount(0);
+  await page.locator("#contact-type").selectOption("community");
+  await expect(page.getByLabel("Tell us a little about yourself")).toBeVisible();
+  await expect(page.getByText("Send me occasional updates about IBVU Monthly", { exact: false })).toBeVisible();
+  await page.locator("#contact-name").fill("Fara Farmer");
+  await page.locator("#contact-email").fill("fara@example.org");
+  await page.locator("#contact-message").fill("I grow moringa and would love to share what I know.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText("Please choose what best describes you.")).toBeVisible();
+  await page.getByLabel("I am a…").selectOption("Farmer or grower");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText("We have your message and will reply to fara@example.org.")).toBeVisible();
+  const saved = await page.evaluate(() => JSON.stringify(localStorage));
+  expect(saved).toContain("I am a: Farmer or grower");
+});
+
+// v6.22: round founder photos next to the names.
+test("About shows a round photo next to each founder's name", async ({ page }) => {
+  await page.goto("/about");
+  const about = page.getByRole("dialog", { name: "About IBVU" });
+  const photos = about.locator(".panel-founder-photo");
+  await expect(photos).toHaveCount(2);
+  for (const i of [0, 1]) {
+    await expect.poll(() => photos.nth(i).evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    const b = await photos.nth(i).boundingBox();
+    expect(Math.round(b.width)).toBe(72);
+    expect(Math.round(b.height)).toBe(72);
+  }
+  await expect(about.getByRole("link", { name: /Dr Tatenda Mutshiya/ }).locator("img")).toHaveCount(1);
+  await expect(about.getByRole("link", { name: /Dara Pierre/ }).locator("img")).toHaveCount(1);
 });
 
 test("Events: 'subscribe to our newsletter' opens the box with Mail Club & shop ticked", async ({ page }) => {

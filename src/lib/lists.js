@@ -1,3 +1,5 @@
+// IBVU v6.22 — what changed in this file: "Join the community" enquiries can tick to get IBVU Monthly.
+//
 // IBVU v6.02 — new file. The website's mailing lists.
 //
 // People choose which lists to join (newsletter box at the bottom of every
@@ -23,7 +25,7 @@ export function listNames(keys) { return (keys || []).map(listName).join(", "); 
 // depending on the type of enquiry.
 export const LIST_FOR_ENQUIRY = {
   general: "monthly", advisory: "business", research: "research", partnerships: "research",
-  shop: "mailclub", events: "mailclub", media: "monthly",
+  shop: "mailclub", events: "mailclub", media: "monthly", community: "monthly",
 };
 
 // "Subscribe to our newsletter" links elsewhere on the page call this: the

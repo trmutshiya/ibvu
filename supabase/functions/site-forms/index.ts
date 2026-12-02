@@ -1,3 +1,5 @@
+// IBVU: site-forms. Version 4 (2 Dec 2026, website v6.22): the contact form's new enquiry type
+// "community" (Join the community) can tick to get IBVU Monthly, like a general enquiry.
 // IBVU: site-forms. Version 3 (25 Nov 2026, website v6.16): herb submissions.
 // - New kind "herb": a herb submission from the Herbarium form. It must pass the
 //   Cloudflare spam check here, like the contact form; the website no longer saves
@@ -61,7 +63,7 @@ const LISTS: Record<string, string> = {
 };
 const LIST_FOR_ENQUIRY: Record<string, string> = {
   general: "monthly", advisory: "business", research: "research", partnerships: "research",
-  shop: "mailclub", events: "mailclub", media: "monthly",
+  shop: "mailclub", events: "mailclub", media: "monthly", community: "monthly",
 };
 const listNames = (keys: string[]) => keys.map((k) => LISTS[k] || k).join(", ");
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
